@@ -521,6 +521,12 @@ Disable the ghc checker.
       #'+default/search-project)
 #+end_src
 
+* Pdf
+#+begin_src elisp
+(add-hook 'pdf-view-mode-hook #'auto-revert-mode)
+(add-hook 'doc-view-mode-hook #'auto-revert-mode)
+#+end_src
+
 * Markdown
 #+begin_src elisp
 (after! markdown-ts-mode
