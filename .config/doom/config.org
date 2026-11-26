@@ -145,8 +145,10 @@ hledger-mode
   :config
   (add-hook 'neo-lean-mode-hook #'eglot-ensure))
 
-(map! :map neo-lean-mode-map
+(map! :after neo-lean-mode
+      :map neo-lean-mode-map
       :localleader
+      "f" #'eglot-format-buffer
       "g" #'neo-lean-goal)
 
 (custom-set-faces!
