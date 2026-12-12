@@ -134,13 +134,15 @@ hledger-mode
 ;; (package! neo-lean
 ;;   :recipe (:host github :repo "janmasrovira/neo-lean-mode"
 ;;            :files ("*.el" "data")))
-(package! neo-lean
-  :recipe (:local-repo "/home/jan/projects/lean-emacs-port/neo-lean-mode"
-           :files ("*.el" "data")))
+(when (file-directory-p "~/projects/lean-emacs-port/neo-lean-mode")
+  (package! neo-lean
+    :recipe (:local-repo "/home/jan/projects/lean-emacs-port/neo-lean-mode"
+             :files ("*.el" "data"))))
 #+end_src
 
 #+begin_src elisp
 (use-package! neo-lean-mode
+  :if (file-directory-p "~/projects/lean-emacs-port/neo-lean-mode")
   :commands (neo-lean-mode neo-lean-goal)
   :config
   (add-hook 'neo-lean-mode-hook #'eglot-ensure))
@@ -162,14 +164,15 @@ hledger-mode
 
 *** lean explorer
 #+begin_src elisp
-(add-load-path! "~/projects/lean-explorer")
+(when (file-directory-p "~/projects/lean-explorer")
+  (use-package! lean-explorer
+    :load-path "~/projects/lean-explorer"
+    :commands (lean-explorer lean-explorer-mode))
 
-(use-package! lean-explorer
-  :commands (lean-explorer lean-explorer-mode))
-
-(map! :map neo-lean-mode-map
-      :localleader
-      "c" #'lean-explorer)
+  (map! :after neo-lean-mode
+        :map neo-lean-mode-map
+        :localleader
+        "c" #'lean-explorer))
 #+end_src
 
 *** fcitx
